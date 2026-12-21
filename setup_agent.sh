@@ -19,7 +19,7 @@ CHMOD=$(command -v chmod)
 SLEEP=$(command -v sleep)
 
 # Variables
-RELEASE_VERSION="1.0.3"
+RELEASE_VERSION="1.0.4"
 ECR_URL="public.ecr.aws/moveworks/agent:"
 AGENT_VERSION=""
 LATEST_AGENT_VERSION="latest"
@@ -75,16 +75,16 @@ readonly RED="\e[31m"
 readonly RESET="\e[0m"
 
 function set_configure_options() {
-    readonly CONFIGURE_AGENT_COMMON_OPTIONS="run --rm -ti -e MODE=configure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}:${IMAGE_DIR}/scripts "
-    readonly CONFIGURE_PODMAN_OPTIONS="run -u 0 --privileged --rm -ti -e MODE=configure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}:${IMAGE_DIR}/scripts "
+    readonly CONFIGURE_AGENT_COMMON_OPTIONS="run --rm -ti -e MODE=configure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs "
+    readonly CONFIGURE_PODMAN_OPTIONS="run -u 0 --privileged --rm -ti -e MODE=configure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs "
 
     readonly PODMAN_CONFIGURE_AGENT="$PODMAN $CONFIGURE_PODMAN_OPTIONS"
     readonly DOCKER_CONFIGURE_AGENT="$DOCKER $CONFIGURE_AGENT_COMMON_OPTIONS"
 }
 
 function set_re_configure_options() {
-    readonly RE_CONFIGURE_AGENT_COMMON_OPTIONS="run --rm -ti -e MODE=reconfigure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}:${IMAGE_DIR}/scripts "
-    readonly RE_CONFIGURE_PODMAN_OPTIONS="run -u 0 --privileged --rm -ti -e MODE=reconfigure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}:${IMAGE_DIR}/scripts "
+    readonly RE_CONFIGURE_AGENT_COMMON_OPTIONS="run --rm -ti -e MODE=reconfigure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs "
+    readonly RE_CONFIGURE_PODMAN_OPTIONS="run -u 0 --privileged --rm -ti -e MODE=reconfigure -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs "
 
     readonly PODMAN_RE_CONFIGURE_AGENT="$PODMAN $RE_CONFIGURE_PODMAN_OPTIONS"
     readonly DOCKER_RE_CONFIGURE_AGENT="$DOCKER $RE_CONFIGURE_AGENT_COMMON_OPTIONS"
@@ -253,8 +253,8 @@ function re_configure() {
 
 # set COMMON_OPTIONS based log level
 function set_common_options() {
-  readonly START_AGENT_COMMON_OPTIONS="run -d --read-only --security-opt=no-new-privileges --restart=unless-stopped --log-opt max-size=10m --log-opt max-file=5 -e LOG_LEVEL=${LOG_LEVEL} -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}/logs:/var/log/moveworks -v ${AGENT_DIR}:${IMAGE_DIR}/scripts "
-  readonly START_PODMAN_OPTIONS="run -u 0 --privileged -d --read-only --security-opt=no-new-privileges --restart=unless-stopped --log-opt max-size=10m --log-opt max-file=5 -e LOG_LEVEL=${LOG_LEVEL} -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}/logs:/var/log/moveworks -v ${AGENT_DIR}:${IMAGE_DIR}/scripts "
+  readonly START_AGENT_COMMON_OPTIONS="run -d --read-only --security-opt=no-new-privileges --restart=unless-stopped --log-opt max-size=10m --log-opt max-file=5 -e LOG_LEVEL=${LOG_LEVEL} -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}/logs:/var/log/moveworks "
+  readonly START_PODMAN_OPTIONS="run -u 0 --privileged -d --read-only --security-opt=no-new-privileges --restart=unless-stopped --log-opt max-size=10m --log-opt max-file=5 -e LOG_LEVEL=${LOG_LEVEL} -v ${AGENT_DIR}/conf:${IMAGE_DIR}/conf -v ${AGENT_DIR}/certs:${IMAGE_DIR}/certs -v ${AGENT_DIR}/logs:/var/log/moveworks "
 
   readonly PODMAN_START_AGENT="$PODMAN $START_PODMAN_OPTIONS"
   readonly DOCKER_START_AGENT="$DOCKER $START_AGENT_COMMON_OPTIONS"
